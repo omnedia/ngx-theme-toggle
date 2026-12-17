@@ -100,23 +100,26 @@ export class NgxThemeToggleComponent implements AfterViewInit, OnDestroy {
 
     startViewTransition(() => this.applyTheme(newTheme)).ready.then(() => {
       const root = document.documentElement;
-      const {top, left, width, height} = button.getBoundingClientRect();
-      const x = left + width / 2;
-      const y = top + height / 2;
-      const maxRadius = Math.hypot(
-        Math.max(left, window.innerWidth - left),
-        Math.max(top, window.innerHeight - top)
-      );
 
       let keyframes: Keyframe[] = [];
 
       switch (this.animationStyle) {
-        case 'circle':
+        case 'circle': {
+          const {top, left, width, height} = button.getBoundingClientRect();
+          const x = left + width / 2;
+          const y = top + height / 2;
+          const {innerWidth: vw, innerHeight: vh} = window;
+          // Percentages keep Chrome's composited clip path aligned on scaled displays.
+          const center = `${100 * x / vw}% ${100 * y / vh}%`;
+          const radius = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y));
+          // CSS circle() resolves percentage radii against the normalized diagonal.
+          const normalizedDiagonal = Math.hypot(vw, vh) / Math.SQRT2;
           keyframes = [
-            {clipPath: `circle(0px at ${x}px ${y}px)`},
-            {clipPath: `circle(${maxRadius}px at ${x}px ${y}px)`},
+            {clipPath: `circle(0% at ${center})`},
+            {clipPath: `circle(${100 * radius / normalizedDiagonal}% at ${center})`},
           ];
           break;
+        }
         case 'diagonal':
           keyframes = [
             {clipPath: 'polygon(0 0, 0 0, 0 0, 0 0)'},
