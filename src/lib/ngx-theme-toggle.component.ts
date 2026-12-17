@@ -1,13 +1,13 @@
-import { AfterViewInit, Component, ContentChild, ElementRef, inject, Input, OnDestroy, PLATFORM_ID, signal, ViewChild, } from '@angular/core';
+import { AfterViewInit, Component, ContentChild, ElementRef, inject, Input, OnDestroy, PLATFORM_ID, signal, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from "@angular/common";
 import { OmDarkIcon, OmLabel, OmLightIcon } from "./ngx-theme-toggle.directive";
 import { OmThemeAnimationStyle } from "./ngx-theme-toggle.types";
 
 @Component({
   selector: 'om-theme-toggle',
-  imports: [OmDarkIcon, OmLightIcon, OmLabel],
   standalone: true,
   templateUrl: "./ngx-theme-toggle.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./ngx-theme-toggle.component.scss",
 })
 export class NgxThemeToggleComponent implements AfterViewInit, OnDestroy {
